@@ -107,6 +107,23 @@ def update_category(request, pk):
 
 
 @login_required
+def create_category(request):
+    if request.method == 'POST':
+        form = CategoryForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Category created successfully!')
+            return redirect('index')
+    else:
+        form = CategoryForm()
+
+    return render(request, 'resources/category_form.html', {
+        'form': form,
+        'title': 'Create New Category'
+    })
+
+
+@login_required
 def delete_category(request, pk):
     category = get_object_or_404(Category, pk=pk)
 
