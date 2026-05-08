@@ -3,6 +3,9 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),
+    path('login/', views.user_login, name='login'),
+    path('signup/', views.user_signup, name='signup'),
+    path('logout/', views.user_logout, name='logout'),
     path('material/<int:pk>/', views.material_detail, name='material_detail'),
     path('material/create/', views.create_material, name='create_material'),
     path('material/<int:pk>/edit/', views.update_material, name='update_material'),
