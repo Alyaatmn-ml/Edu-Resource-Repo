@@ -29,7 +29,18 @@
   <div class="row">
     <!-- Sidebar Filter -->
     <div class="col-md-3">
-      <h5 class="fw-bold mb-3">Categories</h5>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">Categories</h5>
+        {% if user.is_authenticated %}
+        <button
+          class="btn btn-sm btn-outline-primary"
+          data-bs-toggle="modal"
+          data-bs-target="#categoryModal"
+        >
+          <i class="fas fa-plus"></i>
+        </button>
+        {% endif %}
+      </div>
       <div class="list-group shadow-sm">
         <a
           href="/"
@@ -37,12 +48,35 @@
           >All Materials</a
         >
         {% for cat in categories %}
-        <a
-          href="?category={{ cat.id }}"
-          class="list-group-item list-group-item-action {% if request.GET.category == cat.id|slugify %}active{% endif %}"
+        <div
+          class="list-group-item d-flex justify-content-between align-items-center {% if request.GET.category == cat.id|slugify %}active{% endif %}"
+          style="padding: 0.5rem 0.75rem"
         >
-          <i class="fas {{ cat.icon }} me-2"></i>{{ cat.name }}
-        </a>
+          <a
+            href="?category={{ cat.id }}"
+            style="text-decoration: none; color: inherit; flex-grow: 1"
+          >
+            <i class="fas {{ cat.icon }} me-2"></i>{{ cat.name }}
+          </a>
+          {% if user.is_authenticated %}
+          <div class="btn-group btn-group-sm" role="group">
+            <a
+              href="{% url 'update_category' cat.pk %}"
+              class="btn btn-outline-warning btn-sm"
+              title="Edit"
+            >
+              <i class="fas fa-edit"></i>
+            </a>
+            <a
+              href="{% url 'delete_category' cat.pk %}"
+              class="btn btn-outline-danger btn-sm"
+              title="Delete"
+            >
+              <i class="fas fa-trash"></i>
+            </a>
+          </div>
+          {% endif %}
+        </div>
         {% endfor %}
       </div>
     </div>
@@ -80,6 +114,28 @@
                 >
                   <i class="fas fa-download me-1"></i>Download
                 </a>
+              </div>
+              <div class="mt-3 d-flex gap-2">
+                <a
+                  href="{% url 'material_detail' item.pk %}"
+                  class="btn btn-info btn-sm flex-grow-1"
+                >
+                  <i class="fas fa-eye me-1"></i>View
+                </a>
+                {% if user.is_authenticated %}
+                <a
+                  href="{% url 'update_material' item.pk %}"
+                  class="btn btn-warning btn-sm"
+                >
+                  <i class="fas fa-edit"></i>
+                </a>
+                <a
+                  href="{% url 'delete_material' item.pk %}"
+                  class="btn btn-danger btn-sm"
+                >
+                  <i class="fas fa-trash"></i>
+                </a>
+                {% endif %}
               </div>
             </div>
           </div>
