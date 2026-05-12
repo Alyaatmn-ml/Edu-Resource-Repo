@@ -22,30 +22,46 @@
             <p class="lead">{{ material.description }}</p>
           </div>
 
-          {% if material.file %}
+          {% if material.cover_image %}
           <div class="mb-4">
             <img
-              src="{{ material.file.url }}"
+              src="{{ material.cover_image.url }}"
               alt="{{ material.title }}"
               class="img-fluid mb-3"
             />
           </div>
+          {% else %}
+          <div class="mb-4 bg-light d-flex align-items-center justify-content-center text-muted" style="height: 300px;">
+            <i class="fas fa-image fa-5x"></i>
+          </div>
+          {% endif %}
 
+          {% if material.pdf_file %}
           <div class="d-flex gap-2 mb-4">
             <a
-              href="{{ material.file.url }}"
+              href="{{ material.pdf_file.url }}"
               class="btn btn-success btn-lg"
               download
             >
               <i class="fas fa-download me-2"></i>Download
             </a>
             <a
-              href="{{ material.file.url }}"
+              href="{{ material.pdf_file.url }}"
               class="btn btn-info btn-lg"
               target="_blank"
             >
               <i class="fas fa-eye me-2"></i>View
             </a>
+          </div>
+          {% else %}
+          <div class="d-flex gap-2 mb-4">
+            <button
+              class="btn btn-secondary btn-lg"
+              disabled
+              title="No PDF available"
+            >
+              <i class="fas fa-download me-2"></i>Download Unavailable
+            </button>
           </div>
           {% endif %}
 

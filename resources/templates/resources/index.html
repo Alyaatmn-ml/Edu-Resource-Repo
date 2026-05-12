@@ -91,24 +91,40 @@
               <p class="card-text text-muted">
                 {{ item.description|truncatewords:20 }}
               </p>
+              {% if item.cover_image %}
               <img
-                src="{{item.file.url}}"
+                src="{{item.cover_image.url}}"
                 alt="{{ item.title }}"
                 class="img-fluid"
               />
+              {% else %}
+              <div class="bg-light d-flex align-items-center justify-content-center text-muted mb-3" style="height: 200px;">
+                <i class="fas fa-image fa-3x"></i>
+              </div>
+              {% endif %}
               <div
                 class="d-flex justify-content-between align-items-center mt-3"
               >
                 <small class="text-muted"
                   ><i class="far fa-calendar-alt me-1"></i>{{ item.uploaded_at|date:"M d, Y" }}</small
                 >
+                {% if item.pdf_file %}
                 <a
-                  href="{{ item.file.url }}"
+                  href="{{ item.pdf_file.url }}"
                   class="btn btn-outline-primary btn-sm"
                   download
                 >
                   <i class="fas fa-download me-1"></i>Download
                 </a>
+                {% else %}
+                <button
+                  class="btn btn-outline-secondary btn-sm"
+                  disabled
+                  title="No PDF available"
+                >
+                  <i class="fas fa-download me-1"></i>Download
+                </button>
+                {% endif %}
               </div>
               <div class="mt-3 d-flex gap-2">
                 <a

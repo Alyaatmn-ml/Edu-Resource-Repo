@@ -75,28 +75,57 @@
 
             <div class="mb-4">
               <label
-                for="{{ form.file.id_for_label }}"
+                for="{{ form.cover_image.id_for_label }}"
                 class="form-label fw-bold"
               >
-                File/Image {% if material %}
+                Cover Image {% if material and material.cover_image %}
+                <small class="text-muted"
+                  >(Leave empty to keep current image)</small
+                >
+                {% endif %}
+              </label>
+              {{ form.cover_image }} {% if form.cover_image.errors %}
+              <div class="alert alert-danger mt-2" role="alert">
+                {{ form.cover_image.errors }}
+              </div>
+              {% endif %}
+            </div>
+
+            {% if material and material.cover_image %}
+            <div class="mb-4">
+              <div class="alert alert-info">
+                <strong>Current Cover:</strong>
+                <a href="{{ material.cover_image.url }}" target="_blank">
+                  <i class="fas fa-image me-1"></i>{{ material.cover_image.name }}
+                </a>
+              </div>
+            </div>
+            {% endif %}
+
+            <div class="mb-4">
+              <label
+                for="{{ form.pdf_file.id_for_label }}"
+                class="form-label fw-bold"
+              >
+                PDF File {% if material and material.pdf_file %}
                 <small class="text-muted"
                   >(Leave empty to keep current file)</small
                 >
                 {% endif %}
               </label>
-              {{ form.file }} {% if form.file.errors %}
+              {{ form.pdf_file }} {% if form.pdf_file.errors %}
               <div class="alert alert-danger mt-2" role="alert">
-                {{ form.file.errors }}
+                {{ form.pdf_file.errors }}
               </div>
               {% endif %}
             </div>
 
-            {% if material and material.file %}
+            {% if material and material.pdf_file %}
             <div class="mb-4">
               <div class="alert alert-info">
-                <strong>Current File:</strong>
-                <a href="{{ material.file.url }}" target="_blank">
-                  <i class="fas fa-file me-1"></i>{{ material.file.name }}
+                <strong>Current PDF:</strong>
+                <a href="{{ material.pdf_file.url }}" target="_blank">
+                  <i class="fas fa-file-pdf me-1"></i>{{ material.pdf_file.name }}
                 </a>
               </div>
             </div>

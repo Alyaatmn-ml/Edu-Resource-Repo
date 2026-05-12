@@ -5,7 +5,7 @@ from .models import Material, Category
 class MaterialForm(forms.ModelForm):
     class Meta:
         model = Material
-        fields = ['title', 'description', 'category', 'file']
+        fields = ['title', 'description', 'category', 'cover_image', 'pdf_file']
         widgets = {
             'title': forms.TextInput(attrs={
                 'class': 'form-control form-control-lg',
@@ -19,9 +19,13 @@ class MaterialForm(forms.ModelForm):
             'category': forms.Select(attrs={
                 'class': 'form-control form-control-lg'
             }),
-            'file': forms.FileInput(attrs={
+            'cover_image': forms.FileInput(attrs={
                 'class': 'form-control form-control-lg',
-                'accept': 'image/*,.pdf'
+                'accept': 'image/*'
+            }),
+            'pdf_file': forms.FileInput(attrs={
+                'class': 'form-control form-control-lg',
+                'accept': '.pdf'
             })
         }
 
